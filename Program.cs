@@ -51,9 +51,6 @@ class Program
         else
             b = mijloc + eps / 10;
 
-        double xMin = (a + b) / 2;
-        Console.WriteLine("x minim = " + xMin);
-        Console.WriteLine("f minim = " + functie(xMin));
     }
 
 }
