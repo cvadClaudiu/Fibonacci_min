@@ -1,14 +1,10 @@
 ﻿using System;
 using System.Globalization;
+using T8;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 class Program
 {
-    static double functie(double x)
-    {
-        return 3 * Math.Pow(x, 2) + 2 * x + 1;
-    }
-
     static double functie1(double x)
     {
         return Math.Exp(x) - Math.Sin(2 * x);
@@ -19,7 +15,7 @@ class Program
         return Math.Exp((-1 / 9.0) * x) * Math.Sin(x);
     }
 
-    static double read(string prompt)
+    static double readOption(string prompt)
     {
         while (true)
         {
@@ -36,7 +32,23 @@ class Program
         }
     }
 
-    static double Fibonacci(Func<double, double> F, double a, double b, double epsilon)
+    static Func<double, double> readFunctie(string prompt)
+    {
+        while (true)
+        {
+            Console.Write(prompt);
+            try
+            {
+                return Functie0.Parse(Console.ReadLine());
+            }
+            catch (FormatException ex)
+            {
+                Console.WriteLine($"Functie Invalida!: {ex.Message}");
+            }
+        }
+    }
+
+    static double fibonacci(Func<double, double> F, double a, double b, double epsilon)
     {
         int[] fib = new int[46];
         fib[0] = 1;
@@ -82,10 +94,10 @@ class Program
 
     static void Main()
     {
-        Console.WriteLine("0) 3x^2 + 2x + 1");
+        Console.WriteLine("0) Introduceti o functie");
         Console.WriteLine("1) e^x - sin(2x), pe [-1, 1]");
         Console.WriteLine("2) e^(-x/9) * sin(x), pe [-3, 1]");
-        double optiune = read("Optiunea: ");
+        double optiune = readOption("Optiunea: ");
 
 
         Func<double, double> F;
@@ -93,9 +105,9 @@ class Program
 
         if (optiune == 0)
         {
-            F = functie;
-            a = read("a = ");
-            b = read("b = ");
+            F = readFunctie("f(x) = ");
+            a = readOption("a = ");
+            b = readOption("b = ");
         }
         else if (optiune == 1)
         {
@@ -115,14 +127,14 @@ class Program
             return;
         }
 
-        double eps = read("eps = ");
+        double eps = readOption("eps = ");
         if (a >= b || eps <= 0)
         {
             Console.WriteLine("Trebuie a < b si eps > 0.");
             return;
         }
 
-        double xMin = Fibonacci(F, a, b, eps);
+        double xMin = fibonacci(F, a, b, eps);
         Console.WriteLine($"x minim = {xMin:F5}");
         Console.WriteLine($"f minim = {F(xMin):F5}");
 
