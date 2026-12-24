@@ -138,6 +138,11 @@ class Program
         Console.WriteLine($"x minim = {xMin:F5}");
         Console.WriteLine($"f minim = {F(xMin):F5}");
 
+        string graficFolder = @"C:\AIA\an 1M\TAS\T8\Grafice";
+        Directory.CreateDirectory(graficFolder);
+        string graficName = $"grafic_{DateTime.Now:yyyyMMdd_HHmmss}.png";
+        Grafic.Save(F, a, b, xMin, System.IO.Path.Combine(graficFolder, graficName));
+
     }
 
 }
