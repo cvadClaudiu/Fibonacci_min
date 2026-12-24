@@ -2,6 +2,8 @@
 using System.Globalization;
 using T8;
 using static System.Runtime.InteropServices.JavaScript.JSType;
+using System.IO;
+using System.Runtime.CompilerServices;
 
 class Program
 {
@@ -92,6 +94,11 @@ class Program
         return (a + b) / 2;
     }
 
+    static string findFolder_Grafice([CallerFilePath] string pathProgram = "")
+    {
+        return Path.Combine(Path.GetDirectoryName(pathProgram)!, "Grafice");
+    }
+
     static void Main()
     {
         Console.WriteLine("0) Introduceti o functie");
@@ -138,7 +145,7 @@ class Program
         Console.WriteLine($"x minim = {xMin:F5}");
         Console.WriteLine($"f minim = {F(xMin):F5}");
 
-        string graficFolder = @"C:\AIA\an 1M\TAS\T8\Grafice";
+        string graficFolder = findFolder_Grafice();
         Directory.CreateDirectory(graficFolder);
         string graficName = $"grafic_{DateTime.Now:yyyyMMdd_HHmmss}.png";
         Grafic.Save(F, a, b, xMin, System.IO.Path.Combine(graficFolder, graficName));
